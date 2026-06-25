@@ -125,7 +125,7 @@ export function ReviewTable({ files, onUpdate, onBulkUpdate }: ReviewTableProps)
                       file.status === "error" && "bg-red-500/[0.04]"
                     )}
                   >
-                    <td className="p-3">
+                    <td className="p-3 align-middle">
                       <input
                         type="checkbox"
                         checked={file.include}
@@ -133,10 +133,14 @@ export function ReviewTable({ files, onUpdate, onBulkUpdate }: ReviewTableProps)
                         className="w-4 h-4 rounded accent-indigo-500"
                       />
                     </td>
-                    <td className="p-3">
-                      <div className="flex items-center gap-2.5 min-w-[140px]">
-                        <img src={file.thumbnailUrl} alt="" className="w-9 h-9 rounded-lg object-cover border border-white/[0.08]" />
-                        <span className="text-white/55 truncate max-w-[120px] text-xs" title={file.originalName}>
+                    <td className="p-3 align-top">
+                      <div className="flex items-start gap-3 min-w-[180px]">
+                        <img
+                          src={file.thumbnailUrl}
+                          alt={file.originalName}
+                          className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-white/[0.1] shrink-0 shadow-sm"
+                        />
+                        <span className="text-white/55 text-xs leading-snug pt-1 break-all" title={file.originalName}>
                           {file.originalName}
                         </span>
                       </div>
